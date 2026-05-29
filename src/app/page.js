@@ -1,63 +1,84 @@
-import Image from "next/image";
+import Link from "next/link";
+import { getUserFromCookies } from "@/lib/session";
+import { getUserProfile } from "@/lib/user";
+import { getFeedPosts } from "@/lib/posts";
+import { FeedPage } from "@/components/feed/FeedPage";
+import { Button } from "@/components/ui/button";
+import { LinkedInLogo } from "@/components/linkedin/LinkedInLogo";
 
-export default function Home() {
+export default async function Home() {
+  const sessionUser = await getUserFromCookies();
+
+  if (sessionUser) {
+    const [profile, posts] = await Promise.all([
+      getUserProfile(sessionUser.id, { viewerId: sessionUser.id }),
+      getFeedPosts(20, sessionUser.id),
+    ]);
+
+    const user = {
+      ...sessionUser,
+      ...profile,
+      fullName: profile?.fullName || sessionUser.fullName,
+    };
+
+    return <FeedPage user={user} posts={posts} />;
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="linkedin-page">
+      <header className="border-b border-border bg-card px-4 py-3 shadow-sm sm:px-6">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
+          <LinkedInLogo />
+          <div className="flex shrink-0 flex-wrap justify-end gap-2">
+            <Button variant="linkedinOutline" size="sm" asChild className="min-h-11">
+              <Link href="/login">Sign in</Link>
+            </Button>
+            <Button variant="linkedin" size="sm" asChild className="min-h-11">
+              <Link href="/signup">Join now</Link>
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <main className="mx-auto flex max-w-5xl flex-col items-center px-4 py-12 text-center sm:px-6 sm:py-16 lg:flex-row lg:items-start lg:gap-12 lg:text-left">
+        <div className="w-full flex-1 lg:pt-8">
+          <h1 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl lg:text-4xl">
+            Welcome to your{" "}
+            <span className="text-primary">professional community</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-base text-muted-foreground sm:mt-6 sm:text-lg lg:mx-0">
+            Connect with people, grow your network, and discover opportunities
+            that matter to your career.
+          </p>
+          <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <Button
+              asChild
+              variant="linkedin"
+              size="lg"
+              className="min-h-11 w-full sm:w-auto"
+            >
+              <Link href="/signup">Join now — it&apos;s free</Link>
+            </Button>
+            <Button
+              asChild
+              variant="linkedinOutline"
+              size="lg"
+              className="min-h-11 w-full sm:w-auto"
+            >
+              <Link href="/login">Sign in</Link>
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-10 w-full flex-1 lg:mt-0">
+          <div className="rounded-lg bg-primary p-6 text-primary-foreground shadow-md sm:p-8 lg:p-12">
+            <p className="text-lg font-semibold sm:text-xl">
+              Build your professional identity
+            </p>
+            <p className="mt-3 text-sm opacity-90 sm:mt-4 sm:text-base">
+              Share updates, follow industry leaders, and stay in the loop.
+            </p>
+          </div>
         </div>
       </main>
     </div>
