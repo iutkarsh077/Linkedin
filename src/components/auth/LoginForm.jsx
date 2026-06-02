@@ -93,7 +93,7 @@ export function LoginForm() {
       </Button>
 
       <p className="text-center text-sm text-muted-foreground">
-        New to LinkedIn?{" "}
+        New to Linkedev?{" "}
         <Link
           href="/signup"
           className="font-semibold text-primary hover:underline"

@@ -25,7 +25,7 @@ export function FeedRightSidebar() {
     <aside className="hidden space-y-2 lg:block">
       <Card className="linkedin-card">
         <CardHeader className="flex flex-row items-center justify-between px-4 py-3">
-          <h2 className="text-sm font-semibold">LinkedIn News</h2>
+          <h2 className="text-sm font-semibold">Linkedev News</h2>
           <Info className="size-4 text-muted-foreground" aria-hidden />
         </CardHeader>
         <CardContent className="px-0 pb-2">
@@ -56,7 +56,7 @@ export function FeedRightSidebar() {
       </Card>
 
       <Card className="linkedin-card p-4">
-        <p className="text-sm font-semibold">Puzzles by LinkedIn</p>
+        <p className="text-sm font-semibold">Puzzles by Linkedev</p>
         <p className="mt-2 text-xs text-muted-foreground">Coming soon</p>
       </Card>
     </aside>

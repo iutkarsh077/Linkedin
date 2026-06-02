@@ -4,7 +4,7 @@ import { SignupForm } from "@/components/auth/SignupForm";
 import { getUserFromCookies } from "@/lib/session";
 
 export const metadata = {
-  title: "Join | LinkedIn",
+  title: "Join | Linkedev",
 };
 
 export default async function SignupPage() {
@@ -16,7 +16,7 @@ export default async function SignupPage() {
   return (
     <AuthLayout
       title="Make the most of your professional life"
-      subtitle="Join millions of professionals on LinkedIn"
+      subtitle="Join millions of professionals on Linkedev"
     >
       <SignupForm />
     </AuthLayout>

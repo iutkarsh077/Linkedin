@@ -2,7 +2,7 @@ import "./globals.css";
 import { CareerChatbot } from "@/components/chat/CareerChatbot";
 
 export const metadata = {
-  title: "LinkedIn",
+  title: "Linkedev",
   description: "Your professional community",
 };
 

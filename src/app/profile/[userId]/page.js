@@ -10,8 +10,8 @@ export async function generateMetadata({ params }) {
   const profile = await getUserProfile(userId);
   return {
     title: profile
-      ? `${profile.fullName} | LinkedIn`
-      : "Profile | LinkedIn",
+      ? `${profile.fullName} | Linkedev`
+      : "Profile | Linkedev",
   };
 }
 

@@ -8,7 +8,7 @@ import { UserAvatar } from "@/components/feed/UserAvatar";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const metadata = {
-  title: "Search | LinkedIn",
+  title: "Search | Linkedev",
 };
 
 export default async function SearchPage({ searchParams }) {

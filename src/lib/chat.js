@@ -21,7 +21,7 @@ export function buildCareerSystemPrompt(profile) {
   const following = profile?.followingCount ?? 0;
   const memberSince = formatMemberSince(profile?.memberSince);
 
-  return `You are a professional career coach assistant for a LinkedIn-style professional network.
+  return `You are a professional career coach assistant for Linkedev, a professional network.
 
 The signed-in user's profile context (use when they ask about themselves or career growth):
 - Name: ${name}

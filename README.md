@@ -1,6 +1,6 @@
-# LinkedIn — Professional Network & Career Assistant
+# Linkedev — Professional Network & Career Assistant
 
-A full-stack, LinkedIn-inspired professional networking web app built with **Next.js 16**. Users can sign up, build a profile, share posts with images, follow others, search the network, and get **AI-powered career guidance** through an integrated Career Assistant chatbot.
+A full-stack, Linkedev-inspired professional networking web app built with **Next.js 16**. Users can sign up, build a profile, share posts with images, follow others, search the network, and get **AI-powered career guidance** through an integrated Career Assistant chatbot.
 
 ![Career Assistant — AI chatbot on the feed with Markdown-formatted career advice](http://res.cloudinary.com/dakddv1pm/image/upload/v1780073111/posts/adyniyoavcswnhxihiyp.png)
 

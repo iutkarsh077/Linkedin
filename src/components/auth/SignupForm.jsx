@@ -113,7 +113,7 @@ export function SignupForm() {
       </Button>
 
       <p className="text-center text-sm text-muted-foreground">
-        Already on LinkedIn?{" "}
+        Already on Linkedev?{" "}
         <Link href="/login" className="font-semibold text-primary hover:underline">
           Sign in
         </Link>

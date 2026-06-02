@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 export function LinkedInLogo({ href = "/", className, asLink = true }) {
   const content = (
     <span
-      className={cn("text-2xl font-bold text-primary", className)}
+      className={cn("text-lg font-bold tracking-tight text-primary sm:text-xl", className)}
       aria-hidden={!asLink}
     >
-      in
+      Linkedev
     </span>
   );
 
@@ -16,7 +16,7 @@ export function LinkedInLogo({ href = "/", className, asLink = true }) {
   }
 
   return (
-    <Link href={href} className="shrink-0" aria-label="LinkedIn home">
+    <Link href={href} className="shrink-0" aria-label="Linkedev home">
       {content}
     </Link>
   );

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getUserFromCookies } from "@/lib/session";
 
 export const metadata = {
-  title: "Profile | LinkedIn",
+  title: "Profile | Linkedev",
 };
 
 export default async function ProfileIndexPage() {
